@@ -1,0 +1,29 @@
+# Configuration de mise en ligne sur Render (« Blueprint »).
+# Render lit ce fichier et crée tout seul : le site Cap + sa base PostgreSQL.
+# Mode d'emploi pas à pas : voir le README, section « Mettre Cap en ligne ».
+
+services:
+  - type: web
+    name: cap
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TZ
+        value: Europe/Paris
+      - key: JWT_SECRET
+        generateValue: true          # Render génère un secret aléatoire
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cap-db
+          property: connectionString
+
+databases:
+  - name: cap-db
+    plan: free                       # gratuit 30 jours, voir le README
+    databaseName: cap
+    user: cap
