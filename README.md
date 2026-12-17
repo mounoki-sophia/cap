@@ -6,7 +6,7 @@ Cap suit chacune de tes candidatures, te rappelle quand relancer et te montre ce
 
 > « J'ai créé l'outil avec lequel je vous ai postulé. »
 
-🔗 **Démo en ligne :** `https://[ton-adresse].onrender.com` (bouton « Voir la démo », aucun compte nécessaire)
+🔗 **Démo en ligne : [cap-ahfd.onrender.com](https://cap-ahfd.onrender.com)** (bouton « Voir la démo », aucun compte nécessaire ; hébergement gratuit, le premier chargement peut prendre une minute)
 
 ![Tableau de bord](docs/tableau-de-bord.png)
 
