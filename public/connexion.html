@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title data-i18n="connexion.titre_page">Connexion · Cap</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cap suit tes candidatures d'alternance, te rappelle quand relancer et te montre ce qui fonctionne.">
+<meta name="theme-color" content="#0B1E4A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="/css/cap.css">
+<script src="/js/theme.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/cap.js" defer></script>
+<script src="/js/pages/connexion.js" defer></script>
+</head>
+<body>
+<div class="auth">
+<section class="auth-side">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<a class="brand" href="/" aria-label="Cap"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FFFFFF"/><path d="M46 18 L18 29.5 L31 33 Z" fill="#0B1E4A"/><path d="M46 18 L31 33 L34.5 46 Z" fill="#3B6EF5"/></svg><span class="brand-name" style="font-size:30px">cap</span></a>
+<span data-lang-bouton data-classe="lang-sombre"></span>
+</div>
+<div>
+<h1 data-i18n="connexion.slogan">Garde le cap sur ton alternance.</h1>
+<ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="11" fill="#3B6EF5"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="connexion.point1">Toutes tes candidatures au même endroit</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="11" fill="#3B6EF5"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="connexion.point2">Une relance proposée au bon moment</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="11" fill="#3B6EF5"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="connexion.point3">Tes entretiens et tes statistiques d'un coup d'œil</span></li>
+</ul>
+</div>
+<p style="font-size:14px;color:#C3CBE0" data-i18n="connexion.credit">Conçu par un étudiant, pour les étudiants en recherche d'alternance.</p>
+</section>
+<main class="auth-main">
+<div class="auth-card">
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="tab-connexion" aria-selected="true" aria-controls="form-connexion" data-i18n="connexion.onglet_connexion">Connexion</button>
+<button type="button" role="tab" id="tab-inscription" aria-selected="false" aria-controls="form-inscription" tabindex="-1" data-i18n="connexion.onglet_inscription">Inscription</button>
+</div>
+<div id="message" role="alert" hidden style="margin-bottom:16px"></div>
+
+<form id="form-connexion" role="tabpanel" class="stack" style="gap:16px" aria-labelledby="tab-connexion" novalidate>
+<div><label for="c-email" data-i18n="profil.email">E-mail</label><input id="c-email" type="email" autocomplete="username" required placeholder="toi@email.fr" data-i18n-placeholder="connexion.email_ph"></div>
+<div><label for="c-mdp" data-i18n="connexion.mdp">Mot de passe</label>
+<div class="champ-mdp"><input id="c-mdp" type="password" autocomplete="current-password" required ><button type="button" class="voir" data-voir="c-mdp" aria-pressed="false" data-i18n-aria="connexion.voir_mdp" aria-label="Afficher le mot de passe"></button></div></div>
+<button class="btn btn-primary btn-block" style="min-height:48px" data-i18n="connexion.se_connecter">Se connecter</button>
+</form>
+
+<form id="form-inscription" role="tabpanel" class="stack" style="gap:16px" aria-labelledby="tab-inscription" hidden novalidate>
+<div><label for="i-nom" data-i18n="profil.nom">Prénom et nom</label><input id="i-nom" autocomplete="name" required maxlength="100"></div>
+<div><label for="i-email" data-i18n="profil.email">E-mail</label><input id="i-email" type="email" autocomplete="email" required placeholder="toi@email.fr" data-i18n-placeholder="connexion.email_ph"></div>
+<div><label for="i-mdp" data-i18n="connexion.mdp">Mot de passe</label>
+<div class="champ-mdp"><input id="i-mdp" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="voir" data-voir="i-mdp" aria-pressed="false" data-i18n-aria="connexion.voir_mdp" aria-label="Afficher le mot de passe"></button></div><p class="hint" data-i18n="connexion.mdp_aide">8 caractères minimum</p></div>
+<button class="btn btn-primary btn-block" style="min-height:48px" data-i18n="connexion.creer">Créer mon compte</button>
+</form>
+
+<div class="or" data-i18n="connexion.ou">ou</div>
+<button type="button" class="btn btn-block" id="demo" data-i18n="connexion.demo">Essayer avec le compte de démo</button>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title data-i18n="accueil.titre_page">Cap · Ta recherche d'alternance, enfin sous contrôle</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cap suit tes candidatures d'alternance, te rappelle quand relancer et te montre ce qui fonctionne.">
+<meta name="theme-color" content="#0B1E4A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="/css/cap.css">
+<script src="/js/theme.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/cap.js" defer></script>
+<script src="/js/pages/accueil.js" defer></script>
+</head>
+<body>
+<header class="public-header"><div class="in">
+<a class="brand brand-dark" href="/" aria-label="Cap"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0B1E4A"/><path d="M46 18 L18 29.5 L31 33 Z" fill="#FFFFFF"/><path d="M46 18 L31 33 L34.5 46 Z" fill="#3B6EF5"/></svg><span class="brand-name">cap</span></a>
+<div class="inline" id="actions-entete">
+<span data-lang-bouton></span>
+<a class="btn" href="/connexion" data-i18n="accueil.se_connecter">Se connecter</a>
+<a class="btn btn-primary" href="/connexion?mode=inscription" data-i18n="accueil.creer_compte">Créer un compte</a>
+</div></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div style="flex:1 1 460px">
+<span class="pill" style="font-weight:600" data-i18n="accueil.badge">Pour les étudiants en recherche d'alternance</span>
+<h1 data-i18n="accueil.titre">Ta recherche d'alternance, enfin sous contrôle.</h1>
+<p class="lead" data-i18n="accueil.intro">Cap suit chacune de tes candidatures, te rappelle quand relancer et te montre ce qui fonctionne. Toi, tu te concentres sur tes entretiens.</p>
+<div class="inline" style="margin-top:32px">
+<a class="btn btn-primary" href="/connexion?mode=inscription" data-i18n="accueil.commencer">Commencer gratuitement</a>
+<button type="button" class="btn" id="demo" data-i18n="accueil.demo">Voir la démo</button>
+</div>
+<p class="message message-erreur" id="demo-erreur" hidden style="margin-top:16px"></p>
+</div>
+<div style="flex:1 1 440px;min-width:0" aria-hidden="true">
+<div class="preview">
+<div class="preview-bar"><span class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FFFFFF"/><path d="M46 18 L18 29.5 L31 33 Z" fill="#0B1E4A"/><path d="M46 18 L31 33 L34.5 46 Z" fill="#3B6EF5"/></svg><span class="brand-name" style="font-size:18px">cap</span></span></div>
+<div class="preview-body">
+<div style="font:800 20px var(--font-title)" data-i18n="accueil.apercu_bonjour">Bonjour Camille</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><div class="mini"><div class="kpi-label" style="font-size:12px"><span class="dot dot-envoyee" style="width:8px;height:8px"></span><span data-i18n="statuts.envoyee">Envoyées</span></div><div style="font:800 28px/1.2 var(--font-title)">3</div></div><div class="mini"><div class="kpi-label" style="font-size:12px"><span class="dot dot-entretien" style="width:8px;height:8px"></span><span data-i18n="statuts.entretien">Entretiens</span></div><div style="font:800 28px/1.2 var(--font-title)">2</div></div><div class="mini"><div class="kpi-label" style="font-size:12px"><span class="dot dot-acceptee" style="width:8px;height:8px"></span><span data-i18n="statut.acceptee">Acceptée</span></div><div style="font:800 28px/1.2 var(--font-title)">1</div></div></div>
+<div class="mini" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="muted" style="font-size:12px" data-i18n="accueil.apercu_relance">Relance du jour</div><div style="font-weight:700">Decathlon</div></div><span class="pill" style="font-size:12px" data-i18n="accueil.apercu_a_relancer">À relancer</span></div>
+<div class="mini ev"><div class="date-chip next" style="width:46px;padding:6px 0"><b style="font-size:17px">19</b><span style="font-size:10px" data-i18n="accueil.apercu_mois">déc.</span></div><div><div style="font-weight:700" data-i18n="accueil.apercu_entretien">Entretien Capgemini</div><div class="muted" style="font-size:12px" data-i18n="accueil.apercu_heure">Samedi à 14:30</div></div></div>
+</div></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2 class="big" data-i18n="accueil.atouts">Tout ce qu'il faut, rien de plus</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="feature"><div class="icon-tile blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><h3 data-i18n="accueil.atout1_titre">Tout centraliser</h3><p data-i18n="accueil.atout1_texte">Entreprise, poste, lien, contact, rythme, salaire : chaque candidature a sa fiche, avec son historique. Colle le lien d'une offre, Cap remplit le reste.</p></div>
+<div class="feature"><div class="icon-tile blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3 data-i18n="accueil.atout2_titre">Ne jamais oublier de relancer</h3><p data-i18n="accueil.atout2_texte">Une date de relance est proposée après chaque envoi, et ton tableau de bord te dit qui relancer aujourd'hui.</p></div>
+<div class="feature"><div class="icon-tile blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-i18n="accueil.atout3_titre">Voir ce qui marche</h3><p data-i18n="accueil.atout3_texte">Taux de réponse, délai moyen, sources les plus efficaces : tu sais où mettre ton énergie.</p></div>
+</div></div></section>
+
+<section class="section"><div class="wrap row" style="gap:40px">
+<h2 class="big" style="flex:1 1 320px" data-i18n="accueil.comment">Comment ça marche</h2>
+<div style="flex:2 1 560px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px">
+<div class="step"><span class="step-n">1</span><div><b data-i18n="accueil.etape1_titre">Ajoute tes candidatures</b><p class="muted" data-i18n="accueil.etape1_texte">En quelques secondes, depuis le lien de l'offre.</p></div></div>
+<div class="step"><span class="step-n">2</span><div><b data-i18n="accueil.etape2_titre">Suis leur avancement</b><p class="muted" data-i18n="accueil.etape2_texte">En liste ou en Kanban, avec relances et entretiens.</p></div></div>
+<div class="step"><span class="step-n">3</span><div><b data-i18n="accueil.etape3_titre">Décroche ton contrat</b><p class="muted" data-i18n="accueil.etape3_texte">Et garde l'historique de tout ton parcours.</p></div></div>
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="cta">
+<h2 data-i18n="accueil.cta">Prêt à garder le cap sur ta recherche ?</h2>
+<a class="btn btn-white" href="/connexion?mode=inscription" data-i18n="accueil.cta_bouton">Créer mon compte</a>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<span class="brand brand-dark"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0B1E4A"/><path d="M46 18 L18 29.5 L31 33 Z" fill="#FFFFFF"/><path d="M46 18 L31 33 L34.5 46 Z" fill="#3B6EF5"/></svg><span class="brand-name" style="font-size:18px">cap</span></span>
+<span><span data-i18n="accueil.credit">Conçu et développé par</span> Sophia Mounoki · 2026</span>
+</div></footer>
+</body>
+</html>
