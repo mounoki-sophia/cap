@@ -1,8 +1,8 @@
 # Cap · Suivi d'alternance
 
-**Ta recherche d'alternance, enfin sous contrôle.**
+**Une application web pour suivre sa recherche d'alternance.**
 
-Cap suit chacune de tes candidatures, te rappelle quand relancer et te montre ce qui fonctionne. C'est une application web installable (PWA), conçue et développée par **Sophia Mounoki** pour sa propre recherche d'alternance.
+Cap suit chaque candidature, rappelle quand relancer et montre ce qui fonctionne. C'est une application web installable (PWA), conçue et développée par **Sophia Mounoki** pour sa propre recherche d'alternance, et qu'elle utilise au quotidien.
 
 > « J'ai créé l'outil avec lequel je vous ai postulé. »
 
@@ -48,9 +48,10 @@ Cap suit chacune de tes candidatures, te rappelle quand relancer et te montre ce
 | Application installable | Manifeste web et service worker (cache réseau d'abord, l'API n'est jamais mise en cache) |
 | Tests | `node:test` : 26 scénarios (API, connexion après redémarrage, lecture des offres sur des pages modèles), en local et sur un vrai PostgreSQL |
 
-## Lancer Cap sur ton ordinateur
 
-Il te faut **Node.js 20 ou plus récent**. Vérifie avec `node --version`, et télécharge-le sur [nodejs.org](https://nodejs.org) si besoin.
+## Lancer le projet en local
+
+Il faut **Node.js 20 ou plus récent**.
 
 ```bash
 npm install
@@ -58,95 +59,25 @@ cp .env.example .env        # sous Windows : copy .env.example .env
 npm run dev
 ```
 
-Ouvre ensuite **http://localhost:3000**.
+L'application s'ouvre sur **http://localhost:3000**.
 
-- Pas besoin d'installer PostgreSQL : en local, les données sont rangées dans le dossier `data/`.
-- Pour repartir de zéro, arrête le serveur et supprime le dossier `data/`.
+- Pas besoin d'installer PostgreSQL : en local, Cap utilise PGlite et range les données dans le dossier `data/`.
 - Compte de démo : bouton « Voir la démo », ou `demo@cap.fr` / `demo1234`.
-- Change `JWT_SECRET` dans `.env`. Pour générer une valeur : `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+- Définir une valeur longue et aléatoire pour `JWT_SECRET` dans `.env`.
 
-### Lancer les tests
+### Tests
 
 ```bash
 npm test
 ```
 
-Les tests utilisent une base en mémoire ou temporaire : tes données ne sont jamais touchées.
+Les 26 tests utilisent une base en mémoire ou temporaire, jamais les données réelles.
 
-### Problème de connexion ?
+## Mise en ligne
 
-- Le message indique précisément le problème : **« Aucun compte n'existe avec cette adresse »** ou **« Mot de passe incorrect »**. L'œil à droite du champ permet d'afficher le mot de passe pour vérifier la saisie.
-- **Chaque copie du dossier Cap a sa propre base de données** (dossier `data/`). Si tu décompresses une nouvelle version dans un autre dossier, tes comptes et candidatures n'y sont pas. Pour les garder, copie le dossier `data/` de l'ancienne version dans la nouvelle, **Cap arrêté**. Une fois Cap en ligne, ce problème disparaît : il n'y a plus qu'une seule base.
-- **Mot de passe oublié** (en local) : arrête Cap (Ctrl+C), puis lance :
-  ```bash
-  npm run mot-de-passe -- ton@email.fr nouveaumotdepasse
-  ```
-  Le script affiche la liste des comptes existants si l'adresse n'est pas trouvée.
+La démo est hébergée sur **Render**, avec une base **PostgreSQL** hébergée à part. Le fichier `render.yaml` décrit le service : le secret `JWT_SECRET` est généré automatiquement et l'adresse de la base est fournie par la variable d'environnement `DATABASE_URL`. Chaque `git push` sur `main` redéploie le site.
 
----
-
-## Mettre Cap en ligne (gratuit)
-
-Il y a trois étapes : déposer le code sur **GitHub**, créer la base de données chez **Neon**, puis laisser **Render** mettre le site en ligne. Compte environ 20 minutes la première fois.
-
-### 1. Déposer le code sur GitHub
-
-1. Crée un compte sur [github.com](https://github.com).
-2. Clique sur **New repository**. Nom : `cap`, **Public** (pour le montrer aux recruteurs). Ne coche aucune case, puis clique sur **Create repository**.
-3. Dans un terminal, depuis le dossier de Cap :
-
-```bash
-git init
-git add .
-git commit -m "Cap : première version"
-git branch -M main
-git remote add origin https://github.com/mounoki-sophia/cap.git
-git push -u origin main
-```
-
-Le fichier `.gitignore` empêche d'envoyer `.env` (tes secrets), `node_modules/` et `data/`.
-
-### 2. Créer la base de données (Neon, gratuit sans limite de durée)
-
-1. Crée un compte sur [neon.com](https://neon.com).
-2. Crée un projet : nom `cap`, région **AWS US West 2 (Oregon)**, la même que Render, pour que le site réponde vite.
-3. Clique sur **Connect** et copie l'adresse de connexion (elle commence par `postgresql://`). Garde-la secrète : elle contient le mot de passe de la base.
-
-Cap crée lui-même ses tables au premier démarrage.
-
-### 3. Mettre en ligne avec Render
-
-1. Crée un compte sur [render.com](https://render.com) avec **Sign in with GitHub**.
-2. Clique sur **New +** puis **Blueprint**, et choisis ton dépôt `cap`.
-3. Render lit le fichier `render.yaml` et prépare le site **cap**. Le secret `JWT_SECRET` est généré automatiquement.
-4. Render te demande la valeur de `DATABASE_URL` : colle l'adresse Neon.
-5. Clique sur **Deploy Blueprint**. Après quelques minutes, ton adresse s'affiche, du type `https://cap-xxxx.onrender.com`.
-
-Ensuite, chaque `git push` sur `main` met le site à jour automatiquement.
-
-### À savoir sur les offres gratuites
-
-- **Render, mise en veille** : sans visite pendant 15 minutes, le site s'endort, et la visite suivante attend environ une minute qu'il se réveille. Une offre payante le garde allumé en permanence.
-- **Neon** : l'offre gratuite n'expire pas (1 Go de stockage par projet). La base se met en pause après 5 minutes sans activité et se réveille en une fraction de seconde. Pas de sauvegarde automatique longue durée : exporte de temps en temps tes candidatures en CSV (page **Profil**).
-- Pourquoi pas la base de Render ? Sa base PostgreSQL gratuite expire 30 jours après sa création, puis est supprimée 14 jours plus tard.
-
-Les prix et limites peuvent évoluer : vérifie-les sur [render.com/pricing](https://render.com/pricing) et [neon.com/pricing](https://neon.com/pricing).
-
-### Autres hébergeurs
-
-Cap fonctionne partout où tourne Node.js et une base PostgreSQL. Il suffit de définir trois variables d'environnement : `DATABASE_URL`, `JWT_SECRET` (32 caractères minimum) et `TZ=Europe/Paris`.
-
----
-
-## Installer Cap comme une application
-
-Une fois Cap en ligne :
-
-- **Ordinateur (Chrome, Edge)** : clique sur l'icône d'installation dans la barre d'adresse, ou va dans **Profil**, puis **Installer Cap**.
-- **Android** : menu ⋮ de Chrome, puis **Installer l'application**.
-- **iPhone** : dans Safari, bouton **Partager**, puis **Sur l'écran d'accueil**.
-
-Cap s'ouvre alors dans sa propre fenêtre, avec son icône. Des raccourcis « Nouvelle candidature » et « Mes candidatures » sont disponibles d'un appui long sur l'icône.
+Cap s'installe comme une application sur ordinateur, Android et iPhone, et propose les raccourcis « Nouvelle candidature » et « Mes candidatures ».
 
 ---
 
@@ -225,6 +156,6 @@ En cas d'erreur, l'API renvoie `{ "code": "MDP_INCORRECT", "erreur": "Mot de pas
 - Extension de navigateur « Ajouter à Cap » sur les pages d'offres.
 - Partage d'une vue en lecture seule avec un tuteur ou un conseiller d'orientation.
 
-## Licence
+## Droits
 
-MIT. Voir [LICENSE](LICENSE).
+© 2026 Sophia Mounoki. Tous droits réservés. Ce code est publié pour présenter mon travail. Il ne peut pas être copié ni réutilisé sans mon accord. Voir [LICENSE](LICENSE).
