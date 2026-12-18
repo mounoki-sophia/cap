@@ -87,7 +87,7 @@ Les tests utilisent une base en mémoire ou temporaire : tes données ne sont ja
 
 ## Mettre Cap en ligne (gratuit)
 
-Il y a deux étapes : déposer le code sur **GitHub**, puis laisser **Render** le mettre en ligne. Compte environ 15 minutes la première fois.
+Il y a trois étapes : déposer le code sur **GitHub**, créer la base de données chez **Neon**, puis laisser **Render** mettre le site en ligne. Compte environ 20 minutes la première fois.
 
 ### 1. Déposer le code sur GitHub
 
@@ -106,27 +106,31 @@ git push -u origin main
 
 Le fichier `.gitignore` empêche d'envoyer `.env` (tes secrets), `node_modules/` et `data/`.
 
-### 2. Mettre en ligne avec Render
+### 2. Créer la base de données (Neon, gratuit sans limite de durée)
+
+1. Crée un compte sur [neon.com](https://neon.com).
+2. Crée un projet : nom `cap`, région **AWS US West 2 (Oregon)**, la même que Render, pour que le site réponde vite.
+3. Clique sur **Connect** et copie l'adresse de connexion (elle commence par `postgresql://`). Garde-la secrète : elle contient le mot de passe de la base.
+
+Cap crée lui-même ses tables au premier démarrage.
+
+### 3. Mettre en ligne avec Render
 
 1. Crée un compte sur [render.com](https://render.com) avec **Sign in with GitHub**.
 2. Clique sur **New +** puis **Blueprint**, et choisis ton dépôt `cap`.
-3. Render lit le fichier `render.yaml` et prépare deux éléments :
-   - le site **cap** ;
-   - la base PostgreSQL **cap-db**.
-   Le secret `JWT_SECRET` est généré automatiquement.
-4. Clique sur **Apply**. Après quelques minutes, ton adresse s'affiche, du type `https://cap-xxxx.onrender.com`.
-5. Ouvre-la : la page d'accueil de Cap apparaît. Mets cette adresse dans ce README, sur ton CV et sur LinkedIn.
+3. Render lit le fichier `render.yaml` et prépare le site **cap**. Le secret `JWT_SECRET` est généré automatiquement.
+4. Render te demande la valeur de `DATABASE_URL` : colle l'adresse Neon.
+5. Clique sur **Deploy Blueprint**. Après quelques minutes, ton adresse s'affiche, du type `https://cap-xxxx.onrender.com`.
 
 Ensuite, chaque `git push` sur `main` met le site à jour automatiquement.
 
-### À savoir sur l'offre gratuite de Render
+### À savoir sur les offres gratuites
 
-- **Mise en veille** : sans visite pendant 15 minutes, le site s'endort, et la visite suivante attend environ une minute qu'il se réveille. Une offre payante (*Starter*, environ 7 $ par mois) le garde allumé en permanence.
-- **Base gratuite limitée à 30 jours** : la base PostgreSQL gratuite de Render expire au bout de 30 jours. Pour garder tes données, deux solutions :
-  - passer `cap-db` sur une petite offre payante dans Render ;
-  - ou créer une base PostgreSQL gratuite chez un autre fournisseur, puis remplacer la variable `DATABASE_URL` du service `cap` par son adresse (dans Render : **cap**, puis **Environment**).
+- **Render, mise en veille** : sans visite pendant 15 minutes, le site s'endort, et la visite suivante attend environ une minute qu'il se réveille. Une offre payante le garde allumé en permanence.
+- **Neon** : l'offre gratuite n'expire pas (1 Go de stockage par projet). La base se met en pause après 5 minutes sans activité et se réveille en une fraction de seconde. Pas de sauvegarde automatique longue durée : exporte de temps en temps tes candidatures en CSV (page **Profil**).
+- Pourquoi pas la base de Render ? Sa base PostgreSQL gratuite expire 30 jours après sa création, puis est supprimée 14 jours plus tard.
 
-Les prix et limites peuvent évoluer : vérifie-les sur [render.com/pricing](https://render.com/pricing).
+Les prix et limites peuvent évoluer : vérifie-les sur [render.com/pricing](https://render.com/pricing) et [neon.com/pricing](https://neon.com/pricing).
 
 ### Autres hébergeurs
 
